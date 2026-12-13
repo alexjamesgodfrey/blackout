@@ -1,7 +1,7 @@
 import AppKit
 
 @main
-final class Shade: NSObject, NSApplicationDelegate, NSMenuDelegate {
+final class BlackoutApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private lazy var item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let identifiers = Identifiers()
     private var windows: [DisplayID: Cover] = [:]
@@ -22,7 +22,7 @@ final class Shade: NSObject, NSApplicationDelegate, NSMenuDelegate {
     static func main() {
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)
-        let delegate = Shade()
+        let delegate = BlackoutApp()
         app.delegate = delegate
         withExtendedLifetime(delegate) { app.run() }
     }
@@ -125,7 +125,7 @@ final class Shade: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if keepAwake && !windows.isEmpty {
             if awakeActivity == nil {
                 awakeActivity = ProcessInfo.processInfo.beginActivity(
-                    options: .idleDisplaySleepDisabled, reason: "Keep displays awake during this shade session")
+                    options: .idleDisplaySleepDisabled, reason: "Keep displays awake during this blackout session")
             }
         } else if let activity = awakeActivity {
             ProcessInfo.processInfo.endActivity(activity)
@@ -148,7 +148,7 @@ final class Shade: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func updateStatus() {
         let count = session.covered.count
-        let status = count == 0 ? "Dell Shade" : "Dell Shade · \(count) covered"
+        let status = count == 0 ? "Blackout" : "Blackout · \(count) covered"
         let symbol = count == 0 ? "moon.fill" : "moon.circle.fill"
         item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: status)
         item.button?.toolTip = status

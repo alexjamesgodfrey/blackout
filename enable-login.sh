@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
-app="$HOME/Applications/Dell Shade.app"
-test -x "$app/Contents/MacOS/DellShade" || { echo "Install Dell Shade in ~/Applications first." >&2; exit 1; }
-label=local.alex.DellShade.login
+app="$HOME/Applications/Blackout.app"
+test -x "$app/Contents/MacOS/Blackout" || { echo "Install Blackout in ~/Applications first." >&2; exit 1; }
+label=local.alex.Blackout.login
 domain="gui/$(id -u)"
 mkdir -p "$HOME/Library/LaunchAgents"
 file="$HOME/Library/LaunchAgents/$label.plist"

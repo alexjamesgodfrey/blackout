@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import DellShade
+@testable import Blackout
 
 final class SessionTests: XCTestCase {
     private let start = Date(timeIntervalSince1970: 1_700_000_000)

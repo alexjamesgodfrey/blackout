@@ -80,10 +80,10 @@ struct Preferences {
 
     var strength: Int {
         get {
-            let value = defaults.integer(forKey: "shadeStrength")
+            let value = defaults.integer(forKey: "blackoutStrength")
             return Self.strengths.contains(value) ? value : 100
         }
-        nonmutating set { defaults.set(newValue, forKey: "shadeStrength") }
+        nonmutating set { defaults.set(newValue, forKey: "blackoutStrength") }
     }
 
     var sets: [SavedSet] {

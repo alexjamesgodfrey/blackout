@@ -11,6 +11,7 @@ final class Shortcut {
         var label: String { self == .restore ? "⌃⇧⌘R" : "⌃⇧⌘B" }
     }
 
+    private static let signature: OSType = 0x424C4B54  // BLKT
     let command: Command
     private var handler: EventHandlerRef?
     private var key: EventHotKeyRef?
@@ -33,7 +34,7 @@ final class Shortcut {
             let status = GetEventParameter(event, EventParamName(kEventParamDirectObject),
                 EventParamType(typeEventHotKeyID), nil, MemoryLayout<EventHotKeyID>.size, nil, &identifier)
             let shortcut = Unmanaged<Shortcut>.fromOpaque(context).takeUnretainedValue()
-            guard status == noErr, identifier.signature == 0x44534844,
+            guard status == noErr, identifier.signature == Shortcut.signature,
                   identifier.id == shortcut.command.rawValue else {
                 return OSStatus(eventNotHandledErr)
             }
@@ -43,7 +44,7 @@ final class Shortcut {
             return noErr
         }, 1, &type, context, &handler)
         guard result == noErr else { return }
-        let id = EventHotKeyID(signature: 0x44534844, id: command.rawValue)
+        let id = EventHotKeyID(signature: Shortcut.signature, id: command.rawValue)
         let modifiers = UInt32(controlKey | shiftKey | cmdKey)
         if RegisterEventHotKey(command.code, modifiers, id, target,
                                OptionBits(kEventHotKeyExclusive), &key) != noErr {

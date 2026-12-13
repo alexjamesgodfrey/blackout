@@ -83,7 +83,7 @@ struct Layout: Equatable {
     var report: String {
         let os = ProcessInfo.processInfo.operatingSystemVersionString
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
-        var lines = ["Dell Shade \(version) · \(os)", "Separate Spaces: \(NSScreen.screensHaveSeparateSpaces)"]
+        var lines = ["Blackout \(version) · \(os)", "Separate Spaces: \(NSScreen.screensHaveSeparateSpaces)"]
         for (i, display) in displays.enumerated() {
             let origin = display.frame.origin
             let role = i == 0 ? " (main)" : ""

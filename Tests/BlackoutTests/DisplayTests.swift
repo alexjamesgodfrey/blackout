@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import DellShade
+@testable import Blackout
 
 // Synthetic screens in AppKit points. The default layout extends to the right.
 func monitor(
@@ -67,6 +67,7 @@ final class DisplayTests: XCTestCase {
             monitor(2, x: -1920, y: -500, rotation: 180)
         ])
         let report = layout.report
+        XCTAssertTrue(report.hasPrefix("Blackout "))
         XCTAssertTrue(report.contains("#1 (main)"))
         XCTAssertTrue(report.contains("origin -1920,-500"))
         XCTAssertTrue(report.contains("180°"))

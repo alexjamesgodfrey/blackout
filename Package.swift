@@ -2,10 +2,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "DellShade",
+    name: "Blackout",
     platforms: [.macOS(.v13)],
     targets: [
-        .executableTarget(name: "DellShade"),
-        .testTarget(name: "DellShadeTests", dependencies: ["DellShade"])
+        .executableTarget(name: "Blackout"),
+        .testTarget(name: "BlackoutTests", dependencies: ["Blackout"])
     ]
 )

@@ -1,8 +1,8 @@
-# Dell Shade
+# Blackout
 
-Black out or dim any combination of Mac displays from the menu bar. Keep the desktop extended, the windows in place, and the other screens usable. Despite the original name, Dell Shade works with the desktops macOS exposes to apps, regardless of monitor brand.
+Black out or dim any combination of Mac displays from the menu bar. Keep the desktop extended, the windows in place, and the other screens usable. Blackout works with built-in and external displays of any brand.
 
-**To get the picture back**, click a covered screen to restore it. When all screens are covered, press **Escape** while Dell Shade has focus. **Control–Shift–Command–R** restores all from another app when the shortcut is available. Reopening Dell Shade from Finder also clears all covers.
+**To get the picture back**, click a covered screen to restore it. When all screens are covered, press **Escape** while Blackout has focus. **Control–Shift–Command–R** restores all from another app when the shortcut is available. Reopening Blackout from Finder also clears all covers.
 
 ## Choose your setup
 
@@ -32,7 +32,7 @@ Shortcuts use the physical US keyboard positions. Another app may reserve a shor
 
 ## What happens when the setup changes?
 
-Dell Shade starts with every screen visible. It clears covers on a layout change, sleep, wake or switching away from your user session. An HDR brightness notification with an unchanged layout leaves the selection alone. Set names, display UUIDs for saved sets, and options stay in local preferences. Sets only apply on request.
+Blackout starts with every screen visible. It clears covers on a layout change, sleep, wake or switching away from your user session. An HDR brightness notification with an unchanged layout leaves the selection alone. Set names, display UUIDs for saved sets, and options stay in local preferences. Sets only apply on request.
 
 A cover changes the displayed image. It leaves the monitor's hardware brightness, power state and connection alone. A backlight may still glow. The Mac stays unlocked, and screen sharing can capture a window behind the cover. Lock the Mac for security.
 
@@ -44,25 +44,25 @@ A cover changes the displayed image. It leaves the monitor's hardware brightness
 The deployment target is macOS 13. Build locally with Xcode Command Line Tools and Swift 5.9 or newer. Quit an older copy before replacing it.
 
 ```sh
-git clone https://github.com/alexjamesgodfrey/dell-shade.git
-cd dell-shade
+git clone https://github.com/alexjamesgodfrey/blackout.git
+cd blackout
 ./build.sh
 mkdir -p ~/Applications
-ditto "build/Dell Shade.app" "$HOME/Applications/Dell Shade.app"
-open "$HOME/Applications/Dell Shade.app"
+ditto "build/Blackout.app" "$HOME/Applications/Blackout.app"
+open "$HOME/Applications/Blackout.app"
 ```
 
 The script builds for the current Mac and signs the bundle locally. Use `./build.sh --universal` to include Apple silicon and Intel when your SDK supports both. These are local ad-hoc builds. There is no notarized installer.
 
 ### Launch at login
 
-Run `./enable-login.sh` after installing in `~/Applications`. This registers a per-user LaunchAgent that opens the menu bar app with all displays visible. Existing installations keep the same app path and bundle identifier. Use a single login mechanism to avoid duplicate starts.
+Run `./enable-login.sh` after installing in `~/Applications`. This registers a per-user LaunchAgent that opens the menu bar app with all displays visible. If you previously installed the app under another name, disable its old login item before enabling this one.
 
 To disable the LaunchAgent, run
 
 ```sh
-launchctl bootout "gui/$(id -u)/local.alex.DellShade.login"
-rm "$HOME/Library/LaunchAgents/local.alex.DellShade.login.plist"
+launchctl bootout "gui/$(id -u)/local.alex.Blackout.login"
+rm "$HOME/Library/LaunchAgents/local.alex.Blackout.login.plist"
 ```
 
 ### Development

@@ -32,7 +32,7 @@ private extension NSMenu {
     }
 }
 
-extension Shade {
+extension BlackoutApp {
     func menuNeedsUpdate(_ menu: NSMenu) {
         refresh()
         populate(menu, session: session)
@@ -91,10 +91,10 @@ extension Shade {
         if active.isEmpty {
             menu.command("Esc restores all when every screen is covered", enabled: false)
         } else if !restoreShortcut.registered {
-            menu.command("Shortcut busy · Reopen Dell Shade to restore all", enabled: false)
+            menu.command("Shortcut busy · Reopen Blackout to restore all", enabled: false)
         }
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit Dell Shade", action: #selector(NSApplication.terminate(_:)),
+        menu.addItem(withTitle: "Quit Blackout", action: #selector(NSApplication.terminate(_:)),
                      keyEquivalent: "q").target = NSApp
     }
 

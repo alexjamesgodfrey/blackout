@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import DellShade
+@testable import Blackout
 
 final class PreferencesTests: XCTestCase {
     private let layout = Layout([
@@ -10,7 +10,7 @@ final class PreferencesTests: XCTestCase {
     ])
 
     private func isolatedDefaults() throws -> UserDefaults {
-        let suite = "DellShadeTests.\(UUID().uuidString)"
+        let suite = "BlackoutTests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
         return defaults

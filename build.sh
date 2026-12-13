@@ -10,16 +10,16 @@ esac
 mkdir -p build
 stage=$(mktemp -d build/stage.XXXXXX)
 trap 'rm -rf "$stage"' EXIT
-app="$stage/Dell Shade.app"
+app="$stage/Blackout.app"
 mkdir -p "$app/Contents/MacOS"
 plutil -lint Info.plist
 cp Info.plist "$app/Contents/"
 for arch in $targets; do
     xcrun swiftc -O -parse-as-library -target "$arch-apple-macosx13.0" \
-        -module-name DellShade Sources/DellShade/*.swift -o "$stage/DellShade-$arch"
+        -module-name Blackout Sources/Blackout/*.swift -o "$stage/Blackout-$arch"
 done
-xcrun lipo -create "$stage"/DellShade-* -output "$app/Contents/MacOS/DellShade"
-slices=$(xcrun lipo -archs "$app/Contents/MacOS/DellShade")
+xcrun lipo -create "$stage"/Blackout-* -output "$app/Contents/MacOS/Blackout"
+slices=$(xcrun lipo -archs "$app/Contents/MacOS/Blackout")
 for arch in $targets; do
     case " $slices " in
         *" $arch "*) ;;
@@ -28,6 +28,6 @@ for arch in $targets; do
 done
 codesign --force --sign - "$app"
 codesign --verify --strict --all-architectures "$app"
-rm -rf "build/Dell Shade.app"
+rm -rf "build/Blackout.app"
 mv "$app" build/
-echo "Built build/Dell Shade.app ($targets)"
+echo "Built build/Blackout.app ($targets)"

@@ -14,7 +14,7 @@ The comparisons below come from vendor documentation. Treat the acceptance check
 | [ScreenFocus](https://www.apptorium.com/screenfocus) | Follows the cursor, with dim level, delay, fade and display exclusions. | Pointer movement alone can reveal content while crossing a dark screen. Keep deliberate blackout separate from any future automatic dimming mode. |
 | [HazeOver](https://hazeover.com/help.html) | Can dim screens without keyboard focus or highlight the front window on each screen. | A user watching video on one screen while typing on another may want both visible. Let the user choose the group instead of inferring it from keyboard focus. |
 
-## How the findings shape Dell Shade
+## How the findings shape Blackout
 
 | Decision | Reason |
 | --- | --- |

@@ -1,6 +1,6 @@
 import AppKit
 import XCTest
-@testable import DellShade
+@testable import Blackout
 
 /// Exercise real AppKit objects without putting a cover on the user's desktop.
 final class AppKitTests: XCTestCase {
@@ -40,19 +40,20 @@ final class AppKitTests: XCTestCase {
     @MainActor
     func testMenuUpdatesAcrossLayoutsAndSessions() async throws {
         _ = NSApplication.shared
-        let suite = "DellShadeTests.\(UUID().uuidString)"
+        let suite = "BlackoutTests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        let shade = Shade(preferences: Preferences(defaults: defaults))
+        let appDelegate = BlackoutApp(preferences: Preferences(defaults: defaults))
         var session = Session()
         let menu = NSMenu()
         menu.autoenablesItems = false
-        shade.populate(menu, session: session)
+        appDelegate.populate(menu, session: session)
+        XCTAssertNotNil(menu.item(withTitle: "Quit Blackout"))
         XCTAssertFalse(try XCTUnwrap(menu.item(withTitle: "No displays available")).isEnabled)
         let layout = Layout([monitor(1, builtIn: true, uuid: "a"), monitor(2, uuid: "b"), monitor(3, uuid: "c")])
         session.refresh(layout)
         session.apply(.cover(2), from: layout, minutes: 1, now: Date())
-        shade.populate(menu, session: session)
+        appDelegate.populate(menu, session: session)
         XCTAssertNotNil(menu.item(withTitle: "Restore 2 · Monitor"))
         XCTAssertNotNil(menu.item(withTitle: "Black Out 3 · Monitor"))
         XCTAssertNotNil(menu.item(withTitle: "Black Out External Displays"))
@@ -63,10 +64,10 @@ final class AppKitTests: XCTestCase {
         let options = try XCTUnwrap(menu.item(withTitle: "Options")?.submenu)
         let darkness = try XCTUnwrap(options.items.first?.submenu)
         darkness.performActionForItem(at: darkness.indexOfItem(withTitle: "75%"))
-        XCTAssertEqual(shade.preferences.strength, 75)
+        XCTAssertEqual(appDelegate.preferences.strength, 75)
 
         session.refresh(Layout([monitor(1, mirrored: true)]))
-        shade.populate(menu, session: session)
+        appDelegate.populate(menu, session: session)
         XCTAssertNotNil(menu.item(withTitle: "Dim Monitor (Mirrored)"))
         XCTAssertNil(menu.item(withTitle: "Black Out External Displays"))
         XCTAssertNil(menu.item(withTitle: "Keep Only"))
