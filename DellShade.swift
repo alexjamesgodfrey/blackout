@@ -1,22 +1,34 @@
 import Cocoa
 
+final class BlackView: NSView {
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    override func resetCursorRects() {
+        let blank = NSCursor(image: NSImage(size: NSSize(width: 16, height: 16)), hotSpot: .zero)
+        addCursorRect(bounds, cursor: blank)
+    }
+}
+
 final class Cover: NSWindow {
     override var canBecomeKey: Bool { true }
     var restore: (() -> Void)?
     override func keyDown(with event: NSEvent) {
         if event.keyCode == 53 { restore?() }
     }
-    override func resignKey() {
-        super.resignKey()
+    override func mouseDown(with event: NSEvent) {
         restore?()
     }
 }
 
 final class Shade: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-    let action = NSMenuItem(title: "Black Out Dell", action: #selector(toggle), keyEquivalent: "")
     var cover: Cover?
-    var dell: NSScreen? { NSScreen.screens.first { $0.localizedName.contains("U5226KW") } }
+
+    static func titles(for names: [String]) -> [String] {
+        names.enumerated().map { index, name in
+            let suffix = names.filter { $0 == name }.count > 1 ? " (Display \(index + 1))" : ""
+            return "Black Out \(name)\(suffix)"
+        }
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         item.button?.image = NSImage(systemSymbolName: "moon.fill", accessibilityDescription: "Dell Shade")
@@ -24,23 +36,30 @@ final class Shade: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let menu = NSMenu()
         menu.delegate = self
         menu.autoenablesItems = false
-        action.target = self
-        menu.addItem(action)
-        let hint = menu.addItem(withTitle: "Press Esc to restore", action: nil, keyEquivalent: "")
-        hint.isEnabled = false
-        menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit Dell Shade", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q").target = NSApp
         item.menu = menu
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
-        action.isEnabled = dell != nil || cover != nil
-        action.title = cover != nil ? "Restore Dell" : (dell == nil ? "Dell Disconnected" : "Black Out Dell")
+        menu.removeAllItems()
+        if cover != nil {
+            menu.addItem(withTitle: "Restore Display", action: #selector(restore), keyEquivalent: "").target = self
+        } else {
+            let screens = NSScreen.screens
+            for (screen, title) in zip(screens, Self.titles(for: screens.map { $0.localizedName })) {
+                let entry = menu.addItem(withTitle: title, action: #selector(blackOut(_:)), keyEquivalent: "")
+                entry.target = self
+                entry.representedObject = screen
+            }
+        }
+        let hint = menu.addItem(withTitle: "Click black screen or press Esc", action: nil, keyEquivalent: "")
+        hint.isEnabled = false
+        menu.addItem(.separator())
+        menu.addItem(withTitle: "Quit Dell Shade", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q").target = NSApp
     }
 
-    @objc func toggle() {
-        if cover != nil { restore(); return }
-        guard let screen = dell else { return }
+    @objc func blackOut(_ sender: NSMenuItem) {
+        guard cover == nil, let screen = sender.representedObject as? NSScreen,
+              NSScreen.screens.contains(screen) else { return }
         let window = Cover(contentRect: screen.frame, styleMask: .borderless, backing: .buffered, defer: false)
         window.backgroundColor = .black
         window.level = .screenSaver
@@ -48,14 +67,13 @@ final class Shade: NSObject, NSApplicationDelegate, NSMenuDelegate {
         window.restore = { [weak self] in self?.restore() }
         cover = window
         NSApp.activate(ignoringOtherApps: true)
-        NSCursor.hide()
+        window.contentView = BlackView(frame: NSRect(origin: .zero, size: screen.frame.size))
         window.makeKeyAndOrderFront(nil)
     }
 
-    func restore() {
+    @objc func restore() {
         guard let window = cover else { return }
         cover = nil
-        NSCursor.unhide()
         window.orderOut(nil)
         NSApp.hide(nil)
     }

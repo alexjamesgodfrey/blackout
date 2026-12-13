@@ -1,8 +1,10 @@
 # Dell Shade
 
-A macOS menu bar app that covers a Dell U5226KW with a black window while keeping the display connected and the desktop layout intact. The backlight may still glow.
+A macOS menu bar app that covers one display at a time with a black window while keeping the desktop layout intact. It supports built-in screens and external monitors of any brand. The backlight may still glow.
 
-Click the moon in the menu bar and choose **Black Out Dell**. Press **Escape** to restore the picture. Switching apps or changing the display configuration also dismisses the cover.
+Click the moon in the menu bar and choose **Black Out** for the display you want. The list refreshes each time you open the menu. Displays with identical names get numbers. Mirrored screens share the same picture and black out together.
+
+Press **Escape** while the cover has focus to restore the picture. You can keep working on another display and then click the black screen or choose **Restore Display** from the moon menu. Changing the display configuration also dismisses the cover.
 
 ## Build and install
 
